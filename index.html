@@ -4,115 +4,1398 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zekman Group | Business Solutions</title>
+
+  <title>Zekman Group | Online Financial Consulting</title>
+
+  <meta name="description"
+    content="Zekman Group provides online financial consulting, financial education, budgeting guidance, cash flow analysis, and business financial planning support.">
+
+  <meta name="theme-color" content="#10243a">
 
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
-      color: #222;
+    :root {
+      --navy: #10243a;
+      --navy-light: #183753;
+      --blue: #1769aa;
+      --blue-light: #eaf3fb;
+      --gold: #d5ad55;
+      --white: #ffffff;
+      --light: #f5f7fa;
+      --gray: #64748b;
+      --dark: #172033;
+      --border: #e2e8f0;
+      --shadow: 0 12px 35px rgba(16, 36, 58, 0.08);
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 50px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      color: var(--navy);
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      font-size: 17px;
+    }
+
+    /* Header */
 
     header {
-      background: #10243a;
-      color: white;
-      padding: 25px 8%;
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
     }
 
-    nav {
+    .navbar {
+      min-height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 25px;
     }
 
-    nav a {
-      color: white;
+    .logo {
       text-decoration: none;
-      margin-left: 20px;
+      color: var(--white);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
     }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e8eef5;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 11px 18px;
+      border-radius: 6px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Hero */
 
     .hero {
-      padding: 100px 8%;
-      text-align: center;
-      background: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(213,173,85,0.13), transparent 30%),
+        linear-gradient(135deg, #10243a 0%, #183753 100%);
+      color: white;
+      padding: 105px 0 95px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero .eyebrow {
+      color: var(--gold);
     }
 
     .hero h1 {
-      font-size: 48px;
-      color: #10243a;
+      color: white;
+      font-size: clamp(38px, 5.5vw, 64px);
+      letter-spacing: -1.5px;
+      margin-bottom: 25px;
     }
 
-    .hero p {
-      font-size: 20px;
-      color: #555;
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-text {
+      color: #dce5ef;
+      font-size: 18px;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
     .button {
       display: inline-block;
-      background: #1769aa;
-      color: white;
-      padding: 14px 28px;
-      border-radius: 5px;
       text-decoration: none;
-      margin-top: 20px;
+      padding: 14px 25px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.2s, background 0.2s;
     }
 
-    section {
-      padding: 50px 8%;
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .button-outline {
+      border: 1px solid rgba(255,255,255,0.55);
+      color: white;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 32px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h3 {
+      color: white;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .hero-list {
+      list-style: none;
+    }
+
+    .hero-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.13);
+      color: #e4edf6;
+    }
+
+    .hero-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check {
+      color: var(--gold);
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    /* Trust strip */
+
+    .trust-strip {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 25px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
       text-align: center;
     }
+
+    .trust-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .trust-item span {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-content p {
+      color: var(--gray);
+      margin-bottom: 18px;
+    }
+
+    .about-panel {
+      background: var(--blue-light);
+      border-radius: 16px;
+      padding: 35px;
+      border-left: 5px solid var(--gold);
+    }
+
+    .about-panel h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .about-panel p {
+      color: #42566b;
+    }
+
+    /* Services */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 18px rgba(16,36,58,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .process-item {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .process-number {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .process-item h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .process-item p {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* Audience */
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .audience-card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .audience-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .audience-card p {
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+
+    .audience-card ul {
+      padding-left: 20px;
+      color: var(--gray);
+    }
+
+    .audience-card li {
+      margin: 8px 0;
+    }
+
+    /* CTA */
+
+    .cta-section {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 75px 0;
+    }
+
+    .cta-section h2 {
+      color: white;
+      max-width: 750px;
+      margin: 0 auto 20px;
+    }
+
+    .cta-section p {
+      color: #dce5ef;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .faq-item summary {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .faq-item p {
+      color: var(--gray);
+      margin-top: 14px;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+    }
+
+    .contact-info p {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .contact-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h3 {
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+
+    .contact-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 15px 0 7px;
+    }
+
+    .contact-box input,
+    .contact-box select,
+    .contact-box textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font: inherit;
+      background: white;
+    }
+
+    .contact-box textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-box button {
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      font: inherit;
+    }
+
+    .form-note {
+      color: var(--gray);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    /* Footer */
 
     footer {
-      background: #10243a;
+      background: #0a1929;
       color: white;
-      padding: 25px;
+      padding: 45px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 35px;
+    }
+
+    footer h3 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin: 8px 0;
+    }
+
+    .disclaimer {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 20px;
+      color: #aab8c7;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .copyright {
       text-align: center;
+      color: #aab8c7;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 40px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .section {
+        padding: 60px 0;
+      }
+
+      .navbar {
+        min-height: 72px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+
+      .hero-card {
+        padding: 25px;
+      }
+
+      .trust-grid,
+      .services-grid,
+      .process-grid,
+      .audience-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid {
+        gap: 25px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        text-align: center;
+      }
     }
   </style>
 </head>
 
 <body>
 
+<!-- ================= HEADER ================= -->
+
 <header>
-  <nav>
-    <h2>ZEKMAN GROUP</h2>
-    <div>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+  <div class="container navbar">
+
+    <a href="#home" class="logo">
+      ZEKMAN <span>GROUP</span>
+    </a>
+
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+
+  </div>
 </header>
 
-<div class="hero">
-  <h1>Welcome to Zekman Group</h1>
-  <p>Building opportunities. Creating value. Driving growth.</p>
-  <a class="button" href="#contact">Contact Us</a>
-</div>
 
-<section id="about">
-  <h2>About Zekman Group</h2>
-  <p>
-    Zekman Group is committed to delivering innovative
-    business solutions and creating long-term value.
-  </p>
+<!-- ================= HERO ================= -->
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <p class="eyebrow">Online Financial Consulting</p>
+
+      <h1>
+        Build a Stronger
+        <span>Financial Future.</span>
+      </h1>
+
+      <p class="hero-text">
+        Zekman Group helps individuals, entrepreneurs, and small
+        businesses gain financial clarity through practical
+        consulting, financial education, budgeting guidance,
+        and business financial planning support.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="button button-gold">
+          Request a Consultation
+        </a>
+
+        <a href="#services" class="button button-outline">
+          Explore Our Services
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Financial Clarity Starts Here</h3>
+
+      <ul class="hero-list">
+        <li><span class="check">✓</span> Personal financial organization</li>
+        <li><span class="check">✓</span> Budgeting and cash flow guidance</li>
+        <li><span class="check">✓</span> Business financial planning support</li>
+        <li><span class="check">✓</span> Financial education and goal setting</li>
+        <li><span class="check">✓</span> Online consulting sessions</li>
+      </ul>
+    </div>
+
+  </div>
 </section>
 
-<section id="services">
-  <h2>Our Services</h2>
-  <p>Business Consulting | Investments | Business Development</p>
+
+<!-- ================= TRUST STRIP ================= -->
+
+<section class="trust-strip">
+  <div class="container trust-grid">
+
+    <div class="trust-item">
+      <strong>Online Consulting</strong>
+      <span>Convenient remote sessions</span>
+    </div>
+
+    <div class="trust-item">
+      <strong>Practical Guidance</strong>
+      <span>Clear financial information</span>
+    </div>
+
+    <div class="trust-item">
+      <strong>Goal-Oriented</strong>
+      <span>Support for informed decisions</span>
+    </div>
+
+  </div>
 </section>
 
-<section id="contact">
-  <h2>Contact Us</h2>
-  <p>Email: info@zekmangroup.com</p>
-  <p>Website: zekmangroup.com</p>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-content">
+      <p class="eyebrow">About Our Company</p>
+
+      <h2>Financial Knowledge. Better Decisions.</h2>
+
+      <p>
+        Zekman Group is an online financial consulting company
+        focused on helping clients understand their financial
+        position and develop practical strategies for managing
+        their money and business finances.
+      </p>
+
+      <p>
+        We believe financial confidence begins with understanding.
+        Our consulting approach emphasizes organization,
+        education, planning, and clear communication.
+      </p>
+
+      <p>
+        Whether you are working toward personal financial goals
+        or managing the financial needs of a growing business,
+        our goal is to help you identify opportunities,
+        understand challenges, and plan your next steps.
+      </p>
+    </div>
+
+    <div class="about-panel">
+      <h3>Our Mission</h3>
+
+      <p>
+        To make financial knowledge more accessible and help
+        individuals and businesses approach financial decisions
+        with greater clarity, confidence, and preparation.
+      </p>
+
+      <br>
+
+      <h3>Our Approach</h3>
+
+      <p>
+        Listen. Understand. Analyze. Educate. Plan.
+        We focus on practical information and personalized
+        consulting conversations based on your stated goals.
+      </p>
+    </div>
+
+  </div>
 </section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section class="section section-light" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">Our Consulting Services</p>
+
+      <h2>Financial Consulting Solutions</h2>
+
+      <p>
+        Explore consulting services designed to support
+        personal financial organization and business financial
+        management.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+
+        <h3>Personal Financial Planning</h3>
+
+        <p>
+          Organize your financial goals, review your current
+          financial picture, and develop a practical plan for
+          managing income, expenses, and savings priorities.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+
+        <h3>Budgeting & Cash Flow</h3>
+
+        <p>
+          Understand where money is coming from and where it
+          is going. Develop budgeting methods and cash flow
+          tracking practices that support better financial
+          organization.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+
+        <h3>Business Financial Consulting</h3>
+
+        <p>
+          Support business owners with financial organization,
+          operating expense review, budgeting, cash flow
+          planning, and financial performance discussions.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+
+        <h3>Financial Analysis</h3>
+
+        <p>
+          Review financial information, identify trends,
+          organize key financial indicators, and help clients
+          understand their financial position.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+
+        <h3>Financial Goal Planning</h3>
+
+        <p>
+          Establish financial priorities, create measurable
+          objectives, and develop action plans for financial
+          organization and long-term goals.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+
+        <h3>Financial Education</h3>
+
+        <p>
+          Learn foundational financial concepts related to
+          budgeting, credit, savings, debt management,
+          business finances, and financial decision-making.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= WHO WE HELP ================= -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">Who We Help</p>
+
+      <h2>Consulting for Individuals and Businesses</h2>
+
+      <p>
+        Financial consulting designed around your goals,
+        questions, and financial organization needs.
+      </p>
+    </div>
+
+    <div class="audience-grid">
+
+      <div class="audience-card">
+        <h3>Individuals & Families</h3>
+
+        <p>
+          Build a clearer understanding of your personal
+          finances and financial priorities.
+        </p>
+
+        <ul>
+          <li>Personal budgeting and expense tracking</li>
+          <li>Financial goal organization</li>
+          <li>Debt and credit education</li>
+          <li>Savings planning concepts</li>
+          <li>Personal financial organization</li>
+        </ul>
+      </div>
+
+      <div class="audience-card">
+        <h3>Entrepreneurs & Small Businesses</h3>
+
+        <p>
+          Strengthen financial organization and improve
+          visibility into business financial activity.
+        </p>
+
+        <ul>
+          <li>Business budgeting</li>
+          <li>Cash flow planning</li>
+          <li>Operating expense review</li>
+          <li>Financial reporting organization</li>
+          <li>Business financial goal setting</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PROCESS ================= -->
+
+<section class="section section-light" id="process">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">How It Works</p>
+
+      <h2>A Simple Consulting Process</h2>
+
+      <p>
+        Our online consulting process is designed to make
+        financial discussions organized and productive.
+      </p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-item">
+        <div class="process-number">1</div>
+
+        <h3>Initial Discussion</h3>
+
+        <p>
+          Share your financial questions, goals,
+          and the areas where you need guidance.
+        </p>
+      </div>
+
+      <div class="process-item">
+        <div class="process-number">2</div>
+
+        <h3>Understand Your Needs</h3>
+
+        <p>
+          Discuss your financial situation and
+          identify the topics to focus on.
+        </p>
+      </div>
+
+      <div class="process-item">
+        <div class="process-number">3</div>
+
+        <h3>Develop a Plan</h3>
+
+        <p>
+          Review practical strategies, financial
+          information, and possible next steps.
+        </p>
+      </div>
+
+      <div class="process-item">
+        <div class="process-number">4</div>
+
+        <h3>Move Forward</h3>
+
+        <p>
+          Use the information discussed to
+          organize your priorities and take action.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta-section">
+  <div class="container">
+
+    <p class="eyebrow">Take the Next Step</p>
+
+    <h2>Let's Start Your Financial Planning Conversation</h2>
+
+    <p>
+      Whether you are organizing your personal finances
+      or looking for business financial consulting,
+      Zekman Group is ready to hear about your goals.
+    </p>
+
+    <a href="#contact" class="button button-gold">
+      Contact Zekman Group
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section class="section" id="faq">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">Frequently Asked Questions</p>
+
+      <h2>Questions About Our Consulting</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>What is online financial consulting?</summary>
+
+        <p>
+          Online financial consulting provides financial
+          education, organization, and planning discussions
+          remotely through online communication.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Who can work with Zekman Group?</summary>
+
+        <p>
+          Our consulting services are intended for individuals,
+          entrepreneurs, and small businesses seeking financial
+          organization, budgeting guidance, or business financial
+          consulting support.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you provide investment advice?</summary>
+
+        <p>
+          This website describes general financial consulting
+          and educational services. It does not offer securities
+          recommendations, individualized investment advice,
+          or investment management.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I request a consultation?</summary>
+
+        <p>
+          Use the contact section below to send an inquiry
+          describing the type of consulting support you are
+          looking for.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Are consultations conducted online?</summary>
+
+        <p>
+          Zekman Group is presented as an online consulting
+          service. Consultation availability and scheduling
+          can be discussed after your inquiry.
+        </p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="section section-light" id="contact">
+  <div class="container contact-grid">
+
+    <div class="contact-info">
+      <p class="eyebrow">Contact Us</p>
+
+      <h2>Connect With Zekman Group</h2>
+
+      <p>
+        Tell us a little about your financial consulting
+        needs. We will use your inquiry to understand
+        the type of support you are looking for.
+      </p>
+
+      <p>
+        <strong>Website:</strong><br>
+        zekmangroup.com
+      </p>
+
+      <p>
+        <strong>Email:</strong><br>
+        info@zekmangroup.com
+      </p>
+
+      <p>
+        <strong>Consulting:</strong><br>
+        Online financial consulting
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <h3>Request Information</h3>
+
+      <form id="contactForm">
+
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Your name"
+          required>
+
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          required>
+
+        <label for="service">Area of Interest</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option>Personal Financial Planning</option>
+          <option>Budgeting and Cash Flow</option>
+          <option>Business Financial Consulting</option>
+          <option>Financial Analysis</option>
+          <option>Financial Education</option>
+          <option>Other Consulting Inquiry</option>
+        </select>
+
+        <label for="message">How can we help?</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Briefly describe what you would like to discuss."
+          required></textarea>
+
+        <button type="submit" class="button button-gold">
+          Prepare Email Inquiry
+        </button>
+
+        <p class="form-note">
+          This form opens your email application to send
+          your inquiry. It does not transmit information
+          directly from this website.
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
 
 <footer>
-  <p>© 2026 Zekman Group. All rights reserved.</p>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>ZEKMAN GROUP</h3>
+
+        <p>
+          Online financial consulting and financial
+          education focused on clarity, organization,
+          and informed financial decisions.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+
+        <p>
+          <a href="mailto:info@zekmangroup.com">
+            info@zekmangroup.com
+          </a>
+        </p>
+
+        <p>
+          <a href="https://zekmangroup.com">
+            zekmangroup.com
+          </a>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="disclaimer">
+      <strong>Important Financial Disclaimer:</strong>
+      Zekman Group provides general financial consulting
+      and educational information. Website content is
+      for informational purposes only and is not
+      individualized investment, securities, tax, legal,
+      accounting, or credit repair advice.
+
+      No investment returns, financial outcomes, or
+      business results are guaranteed. Consult appropriately
+      licensed or qualified professionals for advice
+      specific to your circumstances.
+
+      Do not submit Social Security numbers, bank account
+      information, passwords, or other sensitive financial
+      information through this website.
+    </div>
+
+    <p class="copyright">
+      © <span id="year"></span> Zekman Group.
+      All rights reserved.
+    </p>
+
+  </div>
 </footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+  // Mobile navigation
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  // Close mobile menu after clicking a link
+
+  document.querySelectorAll(".nav-links a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  // Automatically update copyright year
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Contact form opens the visitor's email application
+
+  document.getElementById("contactForm").addEventListener(
+    "submit",
+    function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent(
+        "Zekman Group Consulting Inquiry - " + service
+      );
+
+      const body = encodeURIComponent(
+        "Hello Zekman Group,\n\n" +
+        "I would like to request information about your consulting services.\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Area of Interest: " + service + "\n\n" +
+        "Message:\n" + message + "\n\n" +
+        "Thank you."
+      );
+
+      window.location.href =
+        "mailto:info@zekmangroup.com" +
+        "?subject=" + subject +
+        "&body=" + body;
+    }
+  );
+</script>
 
 </body>
 </html>
