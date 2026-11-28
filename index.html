@@ -5,28 +5,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Zekman Group | Financial Investment Consulting</title>
+  <title>Zekmangroup Financial Consulting</title>
 
-  <meta name="description" content="Zekman Group provides financial education, investment consulting, and trading education covering stocks, bonds, ETFs, futures, options, and cryptocurrency.">
+  <meta
+    name="description"
+    content="Zekmangroup Financial Consulting provides financial education and investment learning resources covering stocks, bonds, ETFs, futures, options, cryptocurrency, and trading."
+  >
+
+  <meta name="theme-color" content="#0b1c2e">
 
   <style>
     :root {
-      --navy: #10243a;
-      --navy-light: #183653;
-      --blue: #1769aa;
-      --blue-light: #eaf3fb;
-      --gold: #d5a84b;
+      --navy: #0b1c2e;
+      --navy-light: #142b43;
+      --navy-soft: #1c3854;
+      --gold: #e5ad45;
+      --gold-light: #f5d38a;
       --white: #ffffff;
+      --text: #25364a;
+      --muted: #718096;
       --light: #f4f7fb;
-      --gray: #64748b;
-      --dark: #172b40;
-      --border: #e2e8f0;
+      --border: #e5eaf0;
+      --green: #26a879;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -35,478 +41,893 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
       background: var(--white);
-      color: var(--dark);
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     a {
       text-decoration: none;
+      color: inherit;
     }
 
     .container {
-      width: 90%;
-      max-width: 1200px;
+      width: min(1150px, 90%);
       margin: auto;
     }
 
-    /* HEADER */
+    /* =========================
+       HEADER AND CUSTOM LOGO
+    ========================= */
 
     header {
       background: var(--navy);
       color: var(--white);
-      padding: 22px 0;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      color: var(--white);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .brand-subtitle {
+      color: #c3ceda;
+      font-size: 11px;
+      letter-spacing: 2.3px;
+      text-transform: uppercase;
+      margin-top: 6px;
     }
 
     nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 25px;
     }
 
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      color: var(--white);
-      letter-spacing: 1px;
+    nav a {
+      color: #d7e0e9;
+      font-size: 14px;
+      transition: color 0.2s;
     }
 
-    .logo span {
+    nav a:hover {
       color: var(--gold);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
+    .nav-contact {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 11px 19px;
+      border-radius: 6px;
+      font-weight: 700;
     }
 
-    .nav-links a {
-      color: var(--white);
-      font-size: 15px;
-      transition: color 0.3s;
+    .nav-contact:hover {
+      color: var(--navy);
+      background: var(--gold-light);
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .nav-button {
-      background: var(--blue);
-      padding: 10px 18px;
-      border-radius: 5px;
-    }
-
-    /* HERO */
+    /* =========================
+       HERO SECTION
+    ========================= */
 
     .hero {
       background:
-        linear-gradient(
-          120deg,
-          rgba(16, 36, 58, 0.98),
-          rgba(24, 54, 83, 0.93)
-        );
+        radial-gradient(
+          circle at 80% 25%,
+          rgba(229,173,69,0.12),
+          transparent 30%
+        ),
+        linear-gradient(135deg, #0b1c2e 0%, #142b43 100%);
       color: var(--white);
-      padding: 110px 0;
-      text-align: center;
+      padding: 95px 0 100px;
+      overflow: hidden;
     }
 
-    .hero-content {
-      max-width: 900px;
-      margin: auto;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 65px;
     }
 
-    .hero-label {
+    .eyebrow {
       color: var(--gold);
-      font-weight: bold;
-      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      font-size: 14px;
       margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5vw, 60px);
-      line-height: 1.2;
-      margin-bottom: 25px;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin-bottom: 24px;
     }
 
     .hero h1 span {
       color: var(--gold);
     }
 
-    .hero p {
-      font-size: 20px;
-      color: #dbe5ef;
-      max-width: 750px;
-      margin: 0 auto 30px;
+    .hero-description {
+      color: #c5d1de;
+      font-size: 17px;
+      max-width: 570px;
+      margin-bottom: 32px;
     }
 
-    .button {
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
       display: inline-block;
-      background: var(--blue);
-      color: var(--white);
-      padding: 14px 28px;
-      border-radius: 5px;
-      font-weight: bold;
-      margin: 8px;
-      transition: 0.3s;
+      padding: 14px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
     }
 
-    .button:hover {
-      background: #0f5792;
+    .btn:hover {
       transform: translateY(-2px);
     }
 
-    .button-outline {
-      background: transparent;
-      border: 1px solid #cbd5e1;
-    }
-
-    .button-outline:hover {
-      background: var(--white);
+    .btn-gold {
+      background: var(--gold);
       color: var(--navy);
     }
 
-    /* INTRO */
-
-    .intro {
-      padding: 75px 0;
-      text-align: center;
-      background: var(--white);
+    .btn-gold:hover {
+      background: var(--gold-light);
     }
 
-    .section-label {
-      color: var(--blue);
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-size: 13px;
-      margin-bottom: 10px;
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.35);
+      color: var(--white);
     }
 
-    .section-title {
-      font-size: 36px;
-      color: var(--navy);
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* =========================
+       FINANCIAL PROGRESS GRAPHIC
+    ========================= */
+
+    .hero-visual {
+      position: relative;
+      min-width: 0;
+    }
+
+    .financial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+    }
+
+    .financial-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 20px;
-      line-height: 1.3;
     }
 
-    .section-description {
-      max-width: 800px;
-      margin: auto;
-      color: var(--gray);
-      font-size: 17px;
+    .financial-card-title {
+      color: #c7d3df;
+      font-size: 13px;
     }
 
-    /* SERVICES */
+    .chart-badge {
+      color: var(--green);
+      background: rgba(38,168,121,0.13);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-    .services {
-      background: var(--light);
+    .chart-heading {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .chart-caption {
+      font-size: 12px;
+      color: #9eafc0;
+      margin-bottom: 25px;
+    }
+
+    .chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    .chart-stat small {
+      display: block;
+      color: #9eafc0;
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .chart-stat strong {
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .floating-coin {
+      position: absolute;
+      top: -25px;
+      right: -20px;
+      width: 75px;
+      height: 75px;
+      background: linear-gradient(145deg, #f5d38a, #d99b2b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 33px;
+      font-weight: 800;
+      border: 6px solid #18334d;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* =========================
+       TRUST / VALUE STRIP
+    ========================= */
+
+    .value-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 25px 0;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .value-item {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .value-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* =========================
+       GENERAL SECTION STYLES
+    ========================= */
+
+    section {
       padding: 85px 0;
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 50px;
+      max-width: 720px;
+      margin: 0 auto 48px;
     }
 
-    .service-grid {
+    .section-label {
+      color: #b9821d;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 17px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about {
+      background: var(--light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      color: var(--navy);
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: #65758a;
+      margin-bottom: 17px;
+    }
+
+    .about-points {
+      list-style: none;
+      margin-top: 25px;
+    }
+
+    .about-points li {
+      margin-bottom: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-points li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 12px;
+    }
+
+    .about-visual {
+      background: var(--navy);
+      border-radius: 18px;
+      padding: 35px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(229,173,69,0.25);
+      border-radius: 50%;
+      top: -90px;
+      right: -90px;
+    }
+
+    .about-visual h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .about-visual p {
+      color: #c0cfdd;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .about-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      position: relative;
+    }
+
+    /* =========================
+       SERVICES
+    ========================= */
+
+    .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
+      gap: 22px;
     }
 
     .service-card {
-      background: var(--white);
-      padding: 30px;
-      border-radius: 10px;
       border: 1px solid var(--border);
-      transition: 0.3s;
+      border-radius: 12px;
+      padding: 28px;
+      background: var(--white);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
 
     .service-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(16, 36, 58, 0.08);
+      box-shadow: 0 18px 40px rgba(11,28,46,0.08);
     }
 
     .service-icon {
-      font-size: 35px;
-      margin-bottom: 15px;
+      width: 52px;
+      height: 52px;
+      background: #fff5df;
+      color: #b9821d;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      margin-bottom: 20px;
     }
 
     .service-card h3 {
       color: var(--navy);
-      font-size: 21px;
+      font-size: 19px;
       margin-bottom: 12px;
     }
 
     .service-card p {
-      color: var(--gray);
-      font-size: 15px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    /* CONSULTING */
+    /* =========================
+       INVESTMENT TOPICS
+    ========================= */
 
-    .consulting {
-      padding: 85px 0;
-      background: var(--white);
+    .topics {
+      background: var(--light);
     }
 
-    .consulting-grid {
+    .topics-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
-    .consulting-content h2 {
-      font-size: 36px;
-      color: var(--navy);
-      margin-bottom: 20px;
-      line-height: 1.3;
-    }
-
-    .consulting-content p {
-      color: var(--gray);
-      margin-bottom: 20px;
-    }
-
-    .check-list {
-      list-style: none;
-      margin: 25px 0;
-    }
-
-    .check-list li {
-      margin-bottom: 12px;
-      color: var(--dark);
-    }
-
-    .check-list li::before {
-      content: "✓";
-      color: var(--blue);
-      font-weight: bold;
-      margin-right: 12px;
-    }
-
-    .consulting-box {
-      background: var(--navy);
-      color: var(--white);
-      padding: 40px;
-      border-radius: 12px;
-    }
-
-    .consulting-box h3 {
-      color: var(--gold);
-      font-size: 26px;
-      margin-bottom: 20px;
-    }
-
-    .consulting-box p {
-      color: #dbe5ef;
-      margin-bottom: 20px;
-    }
-
-    /* EDUCATION */
-
-    .education {
-      background: var(--blue-light);
-      padding: 85px 0;
+    .topic-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 23px 20px;
       text-align: center;
     }
 
-    .education-grid {
+    .topic-symbol {
+      color: var(--gold);
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .topic-card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .topic-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================
+       LEARNING PROCESS
+    ========================= */
+
+    .process-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 25px;
-      margin-top: 45px;
-      text-align: left;
     }
 
-    .education-card {
-      background: var(--white);
-      padding: 30px;
-      border-radius: 10px;
-      border-top: 4px solid var(--blue);
-    }
-
-    .education-card h3 {
-      color: var(--navy);
-      margin-bottom: 15px;
-    }
-
-    .education-card p {
-      color: var(--gray);
-      font-size: 15px;
-    }
-
-    /* WHY US */
-
-    .why-us {
-      padding: 85px 0;
+    .process-item {
       text-align: center;
+      padding: 20px;
     }
 
-    .features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 25px;
-      margin-top: 45px;
+    .process-number {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 auto 20px;
     }
 
-    .feature {
-      padding: 25px;
-    }
-
-    .feature h3 {
+    .process-item h3 {
       color: var(--navy);
       margin-bottom: 10px;
+      font-size: 19px;
     }
 
-    .feature p {
-      color: var(--gray);
-      font-size: 15px;
+    .process-item p {
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    /* CTA */
+    /* =========================
+       CTA
+    ========================= */
 
     .cta {
-      background: var(--navy);
+      background: linear-gradient(135deg, #0b1c2e, #1b3855);
       color: var(--white);
-      padding: 75px 0;
       text-align: center;
+      padding: 75px 0;
     }
 
     .cta h2 {
-      font-size: 36px;
-      margin-bottom: 20px;
+      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 17px;
     }
 
-    .cta p {
-      color: #dbe5ef;
-      max-width: 700px;
-      margin: 0 auto 25px;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      background: var(--light);
-      padding: 85px 0;
-      text-align: center;
-    }
-
-    .contact-box {
-      max-width: 700px;
-      margin: 35px auto 0;
-      background: var(--white);
-      padding: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .contact-box p {
-      color: var(--gray);
-      margin-bottom: 15px;
-    }
-
-    .contact-email {
-      color: var(--blue);
-      font-weight: bold;
-      font-size: 20px;
-      overflow-wrap: anywhere;
-    }
-
-    /* DISCLAIMER */
-
-    .disclaimer {
-      background: #e9eef4;
-      padding: 35px 0;
-      font-size: 13px;
-      color: #536274;
-    }
-
-    .disclaimer h3 {
-      color: var(--navy);
-      margin-bottom: 10px;
-      font-size: 16px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #091827;
-      color: var(--white);
-      text-align: center;
-      padding: 30px 0;
-    }
-
-    footer p {
-      font-size: 14px;
-      color: #cbd5e1;
-      margin: 5px 0;
-    }
-
-    footer a {
+    .cta h2 span {
       color: var(--gold);
     }
 
-    /* MOBILE */
+    .cta p {
+      color: #c2d0de;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
 
-    @media (max-width: 900px) {
-      .service-grid,
-      .education-grid {
-        grid-template-columns: repeat(2, 1fr);
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      background: var(--light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      color: var(--navy);
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-detail {
+      margin-top: 25px;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .contact-detail small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .contact-detail a {
+      color: #b9821d;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-form {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    .contact-form h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dce3eb;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fbfcfe;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 2px solid rgba(229,173,69,0.35);
+      border-color: var(--gold);
+    }
+
+    .form-submit {
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 12px;
+    }
+
+    /* =========================
+       DISCLAIMER
+    ========================= */
+
+    .disclaimer {
+      background: #eaf0f6;
+      padding: 25px 0;
+    }
+
+    .disclaimer p {
+      color: #64758a;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .disclaimer strong {
+      color: var(--navy);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #071522;
+      color: #aebdca;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .footer-brand span {
+      color: var(--gold);
+    }
+
+    .footer-text {
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================= */
+
+    @media (max-width: 950px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 18px 0;
       }
 
-      .features {
-        grid-template-columns: repeat(2, 1fr);
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
       }
 
-      .consulting-grid {
+      .hero-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 55px;
+      }
+
+      .hero-visual {
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 600px) {
-      nav {
-        flex-direction: column;
+      .brand-name {
+        font-size: 22px;
       }
 
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.6px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .nav-contact {
+        padding: 9px 13px;
       }
 
       .hero {
-        padding: 75px 0;
+        padding: 65px 0;
       }
 
-      .hero p {
-        font-size: 17px;
+      .hero h1 {
+        font-size: 39px;
       }
 
-      .section-title,
-      .consulting-content h2,
-      .cta h2 {
-        font-size: 29px;
+      .hero-description {
+        font-size: 15px;
       }
 
-      .service-grid,
-      .education-grid,
-      .features {
+      section {
+        padding: 65px 0;
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .services-grid,
+      .topics-grid,
+      .process-grid {
         grid-template-columns: 1fr;
       }
 
-      .contact-box,
-      .consulting-box {
-        padding: 25px;
+      .financial-card {
+        padding: 20px;
+      }
+
+      .floating-coin {
+        width: 58px;
+        height: 58px;
+        font-size: 25px;
+        right: -8px;
+      }
+
+      .chart-heading {
+        font-size: 23px;
+      }
+
+      .chart-bottom {
+        gap: 5px;
+      }
+
+      .chart-stat strong {
+        font-size: 12px;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -514,466 +935,807 @@
 
 <body>
 
-<!-- HEADER -->
+  <!-- =========================
+       HEADER / LOGO
+  ========================= -->
 
-<header>
-  <div class="container">
-    <nav>
-      <a href="#home" class="logo">
-        ZEKMAN <span>GROUP</span>
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="brand" aria-label="Zekmangroup Financial Consulting home">
+
+        <!-- Custom financial progress logo -->
+        <svg
+          class="brand-logo"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Zekmangroup financial progress logo"
+        >
+          <defs>
+            <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5d38a"/>
+              <stop offset="100%" stop-color="#d99b2b"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer coin -->
+          <circle
+            cx="50"
+            cy="50"
+            r="45"
+            fill="none"
+            stroke="url(#goldGradient)"
+            stroke-width="5"
+          />
+
+          <!-- Inner coin -->
+          <circle
+            cx="50"
+            cy="50"
+            r="35"
+            fill="#142b43"
+            stroke="#e5ad45"
+            stroke-width="1.5"
+          />
+
+          <!-- Financial bars -->
+          <rect x="25" y="57" width="10" height="18" rx="2" fill="#e5ad45"/>
+          <rect x="42" y="45" width="10" height="30" rx="2" fill="#e5ad45"/>
+          <rect x="59" y="32" width="10" height="43" rx="2" fill="#e5ad45"/>
+
+          <!-- Rising progress arrow -->
+          <path
+            d="M22 48 L42 36 L55 39 L76 20"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M62 20 H76 V34"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <div>
+          <div class="brand-name">
+            Zekman<span>group</span>
+          </div>
+
+          <div class="brand-subtitle">
+            Financial Consulting
+          </div>
+        </div>
+
       </a>
 
-      <div class="nav-links">
+      <nav aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#markets">Markets</a>
         <a href="#education">Education</a>
-        <a href="#contact" class="nav-button">Contact Us</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-  <div class="container hero-content">
-
-    <div class="hero-label">
-      Financial Education • Investment Consulting
-    </div>
-
-    <h1>
-      Empowering Your Financial Future Through
-      <span>Knowledge and Strategy</span>
-    </h1>
-
-    <p>
-      Zekman Group helps individuals understand financial markets,
-      explore investment opportunities, and develop the knowledge
-      and skills needed to make informed financial decisions.
-    </p>
-
-    <a href="#services" class="button">
-      Explore Our Services
-    </a>
-
-    <a href="#contact" class="button button-outline">
-      Get in Touch
-    </a>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="intro" id="about">
-  <div class="container">
-
-    <div class="section-label">About Zekman Group</div>
-
-    <h2 class="section-title">
-      Building Financial Knowledge.
-      Creating Investment Opportunities.
-    </h2>
-
-    <p class="section-description">
-      Zekman Group is an online financial education and consulting
-      company focused on helping people understand investing,
-      financial markets, and trading strategies.
-
-      Our goal is to make financial concepts easier to understand
-      through education, market research, and practical learning.
-    </p>
-
-  </div>
-</section>
-
-<!-- SERVICES -->
-
-<section class="services" id="services">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="section-label">Our Services</div>
-
-      <h2 class="section-title">
-        Financial Markets & Investment Education
-      </h2>
-
-      <p class="section-description">
-        Explore financial markets and learn about different
-        investment products, trading methods, and strategies.
-      </p>
-    </div>
-
-    <div class="service-grid">
-
-      <div class="service-card">
-        <div class="service-icon">📈</div>
-        <h3>Stocks & Equities</h3>
-        <p>
-          Learn how stock markets work, how companies are valued,
-          and how investors analyze businesses and equity investments.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">🏦</div>
-        <h3>Bonds & Fixed Income</h3>
-        <p>
-          Understand government and corporate bonds, interest rates,
-          bond yields, credit risk, and fixed-income investing.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">📊</div>
-        <h3>ETFs & Index Funds</h3>
-        <p>
-          Explore exchange-traded funds, index investing,
-          diversification, expense ratios, and portfolio concepts.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">⚡</div>
-        <h3>Futures Trading</h3>
-        <p>
-          Learn futures market fundamentals, contract specifications,
-          market structure, risk management, and trading strategies.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">🎯</div>
-        <h3>Options Trading</h3>
-        <p>
-          Understand calls, puts, strike prices, expiration dates,
-          implied volatility, and options strategy fundamentals.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">₿</div>
-        <h3>Cryptocurrency</h3>
-        <p>
-          Learn about digital assets, blockchain technology,
-          crypto markets, volatility, and related investment risks.
-        </p>
-      </div>
+        <a href="#contact" class="nav-contact">Contact Us</a>
+      </nav>
 
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- CONSULTING -->
+  <!-- =========================
+       HERO
+  ========================= -->
 
-<section class="consulting">
-  <div class="container consulting-grid">
+  <main>
 
-    <div class="consulting-content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
 
-      <div class="section-label">Online Financial Consulting</div>
+        <div class="hero-content">
+          <div class="eyebrow">
+            Financial Knowledge. Smarter Decisions.
+          </div>
 
-      <h2>
-        Make More Informed Financial Decisions
-      </h2>
+          <h1>
+            Build Your Financial
+            <span>Knowledge.</span>
+            Grow With Confidence.
+          </h1>
 
-      <p>
-        Financial markets can be complex. Our educational consulting
-        services are designed to help individuals develop a stronger
-        understanding of investments and trading.
-      </p>
+          <p class="hero-description">
+            Explore the world of investing and financial markets with
+            Zekmangroup Financial Consulting. Learn about investment
+            opportunities, understand market risk, and develop the
+            knowledge to make more informed financial decisions.
+          </p>
 
-      <ul class="check-list">
-        <li>Investment market education</li>
-        <li>Understanding stocks, ETFs, and bonds</li>
-        <li>Trading strategy education</li>
-        <li>Technical and fundamental analysis concepts</li>
-        <li>Portfolio diversification education</li>
-        <li>Risk management and trading discipline</li>
-        <li>Financial market research and analysis</li>
-      </ul>
+          <div class="hero-buttons">
+            <a href="#services" class="btn btn-gold">
+              Explore Our Services
+            </a>
 
+            <a href="#contact" class="btn btn-outline">
+              Get In Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Financial growth visual -->
+        <div class="hero-visual">
+
+          <div class="floating-coin">$</div>
+
+          <div class="financial-card">
+
+            <div class="financial-card-top">
+              <div class="financial-card-title">
+                Your Financial Journey
+              </div>
+
+              <div class="chart-badge">
+                Growth Mindset
+              </div>
+            </div>
+
+            <div class="chart-heading">
+              Knowledge → Progress
+            </div>
+
+            <div class="chart-caption">
+              Learn • Plan • Understand • Improve
+            </div>
+
+            <svg
+              class="chart"
+              viewBox="0 0 500 250"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Illustration of a rising financial progress chart"
+            >
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5ad45" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#e5ad45" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Grid -->
+              <g stroke="#ffffff" stroke-opacity="0.1" stroke-width="1">
+                <line x1="20" y1="40" x2="480" y2="40"/>
+                <line x1="20" y1="90" x2="480" y2="90"/>
+                <line x1="20" y1="140" x2="480" y2="140"/>
+                <line x1="20" y1="190" x2="480" y2="190"/>
+              </g>
+
+              <!-- Area -->
+              <path
+                d="M20 205
+                   L70 180
+                   L115 190
+                   L160 145
+                   L205 155
+                   L250 110
+                   L295 125
+                   L340 75
+                   L385 88
+                   L430 45
+                   L480 25
+                   L480 230
+                   L20 230 Z"
+                fill="url(#chartFill)"
+              />
+
+              <!-- Growth line -->
+              <path
+                d="M20 205
+                   L70 180
+                   L115 190
+                   L160 145
+                   L205 155
+                   L250 110
+                   L295 125
+                   L340 75
+                   L385 88
+                   L430 45
+                   L480 25"
+                fill="none"
+                stroke="#e5ad45"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <!-- Final point -->
+              <circle cx="480" cy="25" r="8" fill="#e5ad45"/>
+              <circle cx="480" cy="25" r="14" fill="none" stroke="#e5ad45" stroke-opacity="0.35" stroke-width="3"/>
+
+              <!-- Arrow -->
+              <path
+                d="M445 25 H480 V60"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="chart-bottom">
+              <div class="chart-stat">
+                <small>Learn</small>
+                <strong>Knowledge</strong>
+              </div>
+
+              <div class="chart-stat">
+                <small>Plan</small>
+                <strong>Strategy</strong>
+              </div>
+
+              <div class="chart-stat">
+                <small>Improve</small>
+                <strong>Progress</strong>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         VALUE STRIP
+    ========================= -->
+
+    <div class="value-strip">
+      <div class="container value-grid">
+
+        <div class="value-item">
+          Financial Education
+          <span>Build your understanding</span>
+        </div>
+
+        <div class="value-item">
+          Market Knowledge
+          <span>Explore different asset classes</span>
+        </div>
+
+        <div class="value-item">
+          Risk Awareness
+          <span>Understand before you invest</span>
+        </div>
+
+      </div>
     </div>
 
-    <div class="consulting-box">
+    <!-- =========================
+         ABOUT
+    ========================= -->
 
-      <h3>Learn. Analyze. Invest with Knowledge.</h3>
+    <section class="about" id="about">
+      <div class="container about-grid">
 
-      <p>
-        Our educational approach emphasizes understanding the
-        markets, evaluating opportunities, and recognizing risks
-        before making financial decisions.
-      </p>
+        <div class="about-content">
+          <div class="section-label">
+            About Zekmangroup
+          </div>
 
-      <p>
-        Whether you are new to investing or looking to improve
-        your market knowledge, financial education can help you
-        build a stronger foundation.
-      </p>
+          <h2>
+            Helping You Understand the Financial World
+          </h2>
 
-      <a href="#contact" class="button">
-        Contact Zekman Group
-      </a>
+          <p>
+            Zekmangroup Financial Consulting is focused on helping
+            individuals develop financial knowledge and a better
+            understanding of investment markets.
+          </p>
 
-    </div>
+          <p>
+            Our approach emphasizes education, thoughtful planning,
+            market awareness, and understanding the risks and
+            opportunities associated with different financial instruments.
+          </p>
 
-  </div>
-</section>
+          <ul class="about-points">
+            <li>Investment and financial market education</li>
+            <li>Understanding stocks, bonds, and ETFs</li>
+            <li>Trading concepts and risk-management learning</li>
+            <li>Financial knowledge for informed decisions</li>
+          </ul>
+        </div>
 
-<!-- EDUCATION -->
+        <div class="about-visual">
+          <h3>Progress Starts With Knowledge</h3>
 
-<section class="education" id="education">
-  <div class="container">
+          <p>
+            Every financial journey begins with learning,
+            preparation, and a clear understanding of risk.
+          </p>
 
-    <div class="section-label">Trading & Financial Training</div>
+          <svg
+            viewBox="0 0 420 230"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Illustration of coins and financial progress"
+          >
+            <!-- Coin stack -->
+            <ellipse cx="85" cy="180" rx="55" ry="17" fill="#d99b2b"/>
+            <rect x="30" y="150" width="110" height="30" fill="#e5ad45"/>
+            <ellipse cx="85" cy="150" rx="55" ry="17" fill="#f5d38a"/>
 
-    <h2 class="section-title">
-      Develop Your Financial Market Skills
-    </h2>
+            <ellipse cx="85" cy="135" rx="55" ry="17" fill="#d99b2b"/>
+            <rect x="30" y="105" width="110" height="30" fill="#e5ad45"/>
+            <ellipse cx="85" cy="105" rx="55" ry="17" fill="#f5d38a"/>
 
-    <p class="section-description">
-      Educational programs designed to introduce financial
-      concepts and help learners develop market awareness.
-    </p>
+            <text
+              x="85"
+              y="116"
+              text-anchor="middle"
+              font-size="28"
+              font-weight="bold"
+              fill="#142b43"
+            >$</text>
 
-    <div class="education-grid">
+            <!-- Rising bars -->
+            <rect x="190" y="145" width="35" height="65" rx="4" fill="#d99b2b"/>
+            <rect x="240" y="110" width="35" height="100" rx="4" fill="#e5ad45"/>
+            <rect x="290" y="75" width="35" height="135" rx="4" fill="#f5d38a"/>
 
-      <div class="education-card">
-        <h3>Beginner Investment Training</h3>
-        <p>
-          Learn the basics of investing, stock market terminology,
-          investment products, market participants, and
-          long-term financial concepts.
-        </p>
+            <!-- Arrow -->
+            <path
+              d="M185 105 L235 80 L270 85 L340 30"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M305 30 H340 V65"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
       </div>
+    </section>
 
-      <div class="education-card">
-        <h3>Technical Analysis Training</h3>
-        <p>
-          Explore price charts, trends, support and resistance,
-          indicators, volume, and technical analysis concepts.
-        </p>
+    <!-- =========================
+         SERVICES
+    ========================= -->
+
+    <section id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">
+            What We Offer
+          </div>
+
+          <h2>Financial Services & Education</h2>
+
+          <p>
+            Explore financial concepts and develop a stronger
+            understanding of investment markets.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon">↗</div>
+            <h3>Investment Education</h3>
+            <p>
+              Learn the fundamentals of investing, portfolio concepts,
+              market research, and long-term financial planning.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">▥</div>
+            <h3>Stock Market Learning</h3>
+            <p>
+              Understand stocks, equities, market sectors,
+              company fundamentals, and stock market terminology.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">◆</div>
+            <h3>ETF & Bond Education</h3>
+            <p>
+              Explore exchange-traded funds, bonds, fixed-income
+              concepts, diversification, and investment risk.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">⌁</div>
+            <h3>Trading Education</h3>
+            <p>
+              Learn trading concepts, chart analysis,
+              market structure, and technical indicators.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">⚖</div>
+            <h3>Risk Management</h3>
+            <p>
+              Understand position sizing, volatility,
+              risk-reward concepts, and the importance
+              of protecting capital.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">◎</div>
+            <h3>Digital Asset Education</h3>
+            <p>
+              Learn about cryptocurrency, blockchain,
+              digital asset markets, and their unique risks.
+            </p>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="education-card">
-        <h3>Trading Risk Management</h3>
-        <p>
-          Understand position sizing, risk-to-reward concepts,
-          stop-loss strategies, leverage risks, and trading discipline.
-        </p>
+    <!-- =========================
+         MARKETS
+    ========================= -->
+
+    <section class="topics" id="markets">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">
+            Explore Financial Markets
+          </div>
+
+          <h2>Understand Different Asset Classes</h2>
+
+          <p>
+            Build familiarity with the financial instruments
+            and markets that shape today's investment landscape.
+          </p>
+        </div>
+
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-symbol">$</div>
+            <h3>Stocks & Equities</h3>
+            <p>Ownership in publicly traded companies</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">▤</div>
+            <h3>Bonds</h3>
+            <p>Fixed-income and debt instruments</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">▦</div>
+            <h3>ETFs</h3>
+            <p>Funds traded on stock exchanges</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">⇄</div>
+            <h3>Futures</h3>
+            <p>Contracts linked to future delivery or value</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">◇</div>
+            <h3>Options</h3>
+            <p>Contracts with specialized risk profiles</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">₿</div>
+            <h3>Cryptocurrency</h3>
+            <p>Digital assets and blockchain markets</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">↗</div>
+            <h3>Technical Analysis</h3>
+            <p>Charts, trends, and market indicators</p>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-symbol">◎</div>
+            <h3>Portfolio Concepts</h3>
+            <p>Diversification and asset allocation</p>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="education-card">
-        <h3>Futures & Options Education</h3>
-        <p>
-          Study derivatives, contract mechanics, margin,
-          expiration, volatility, and the risks of leveraged trading.
-        </p>
+    <!-- =========================
+         EDUCATION PROCESS
+    ========================= -->
+
+    <section id="education">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">
+            Our Learning Approach
+          </div>
+
+          <h2>Your Journey Toward Financial Knowledge</h2>
+
+          <p>
+            A simple learning approach designed to help
+            you build understanding step by step.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <div class="process-item">
+            <div class="process-number">01</div>
+            <h3>Learn the Basics</h3>
+            <p>
+              Start with financial terminology,
+              investment fundamentals, and how markets work.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">02</div>
+            <h3>Understand the Risks</h3>
+            <p>
+              Explore volatility, market uncertainty,
+              investment risk, and trading discipline.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">03</div>
+            <h3>Build Your Knowledge</h3>
+            <p>
+              Continue learning through research,
+              practice, and thoughtful financial planning.
+            </p>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="education-card">
-        <h3>Financial Market Research</h3>
+    <!-- =========================
+         CALL TO ACTION
+    ========================= -->
+
+    <section class="cta">
+      <div class="container">
+
+        <h2>
+          Your Financial Journey
+          <span>Starts Here.</span>
+        </h2>
+
         <p>
-          Learn how to review market information, economic data,
-          company financials, and market trends.
+          Take the next step toward understanding financial markets.
+          Connect with Zekmangroup Financial Consulting
+          to learn more about our educational services.
         </p>
-      </div>
 
-      <div class="education-card">
-        <h3>Crypto Market Education</h3>
-        <p>
-          Understand digital assets, crypto market structure,
-          blockchain fundamentals, and digital asset risks.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- WHY ZEKMAN GROUP -->
-
-<section class="why-us">
-  <div class="container">
-
-    <div class="section-label">Our Approach</div>
-
-    <h2 class="section-title">
-      Financial Knowledge Comes First
-    </h2>
-
-    <p class="section-description">
-      We believe that understanding financial markets,
-      recognizing risk, and continuing to learn are essential
-      parts of financial decision-making.
-    </p>
-
-    <div class="features">
-
-      <div class="feature">
-        <h3>Education First</h3>
-        <p>
-          Clear explanations of financial concepts and market tools.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>Risk Awareness</h3>
-        <p>
-          Understand potential losses before exploring investments.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>Market Knowledge</h3>
-        <p>
-          Learn about different markets and investment products.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>Online Learning</h3>
-        <p>
-          Access financial education and consulting remotely.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CALL TO ACTION -->
-
-<section class="cta">
-  <div class="container">
-
-    <h2>
-      Start Building Your Financial Knowledge
-    </h2>
-
-    <p>
-      Connect with Zekman Group to learn more about our
-      financial education, investment consulting, and
-      trading training services.
-    </p>
-
-    <a href="#contact" class="button">
-      Contact Us Today
-    </a>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-  <div class="container">
-
-    <div class="section-label">Contact Us</div>
-
-    <h2 class="section-title">
-      Connect with Zekman Group
-    </h2>
-
-    <p class="section-description">
-      Have questions about financial education or our consulting
-      services? We would be happy to hear from you.
-    </p>
-
-    <div class="contact-box">
-
-      <h3>Zekman Group</h3>
-
-      <p>
-        Online Financial Investment Consulting
-        & Trading Education
-      </p>
-
-      <p>
-        Email:
-      </p>
-
-      <a
-        class="contact-email"
-        href="mailto:info@zekmangroup.com"
-      >
-        info@zekmangroup.com
-      </a>
-
-      <p style="margin-top: 20px;">
-        Website:
-        <a href="https://zekmangroup.com">
-          zekmangroup.com
+        <a href="#contact" class="btn btn-gold">
+          Contact Zekmangroup
         </a>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+
+        <div class="contact-info">
+          <div class="section-label">
+            Contact Us
+          </div>
+
+          <h2>
+            Let's Start Your Financial Learning Journey
+          </h2>
+
+          <p>
+            Have a question about our services or financial
+            education programs? Send us a message.
+          </p>
+
+          <div class="contact-detail">
+            <small>Email Address</small>
+            <a href="mailto:zekmanllc@gmail.com">
+              zekmanllc@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-detail">
+            <small>Website</small>
+            <a href="https://zekmangroup.com">
+              zekmangroup.com
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+          <h3>Send Us a Message</h3>
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="subject">What Are You Interested In?</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a topic</option>
+              <option>Investment Education</option>
+              <option>Stock Market</option>
+              <option>Bonds and ETFs</option>
+              <option>Futures and Options</option>
+              <option>Trading Education</option>
+              <option>Cryptocurrency</option>
+              <option>Other Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Write your message here..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold form-submit">
+            Send Message
+          </button>
+
+          <p class="form-note">
+            This form opens your email application to send your message.
+          </p>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       FINANCIAL DISCLAIMER
+  ========================= -->
+
+  <section class="disclaimer">
+    <div class="container">
+      <p>
+        <strong>Important Financial Disclaimer:</strong>
+        The information on this website is provided for general
+        educational and informational purposes only. It is not
+        a recommendation to buy or sell any security, investment,
+        futures contract, option, cryptocurrency, or other financial
+        instrument. Investing and trading involve risk, including
+        the possible loss of principal. Futures, options, and
+        cryptocurrency may involve substantial risk and may not
+        be suitable for every individual. Consult qualified
+        financial, tax, and legal professionals regarding your
+        individual circumstances. Any advisory services, if offered,
+        are subject to applicable laws and registration requirements.
       </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        <div class="footer-brand">
+          Zekman<span>group</span>
+        </div>
+
+        <div class="footer-text">
+          Financial Consulting
+        </div>
+
+        <div class="footer-text">
+          © <span id="year"></span> Zekmangroup. All rights reserved.
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#markets">Markets</a>
+        <a href="#contact">Contact</a>
+      </div>
 
     </div>
+  </footer>
 
-  </div>
-</section>
+  <!-- =========================
+       CONTACT FORM SCRIPT
+  ========================= -->
 
-<!-- FINANCIAL DISCLAIMER -->
+  <script>
+    // Automatically update copyright year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-<section class="disclaimer">
-  <div class="container">
+    // Contact form opens visitor's email application
+    document.getElementById("contactForm").addEventListener(
+      "submit",
+      function(event) {
+        event.preventDefault();
 
-    <h3>Important Financial Disclaimer</h3>
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value.trim();
 
-    <p>
-      The information provided by Zekman Group is intended
-      for general educational and informational purposes only.
-      It is not a recommendation to buy, sell, or hold any
-      security, financial instrument, or digital asset.
-    </p>
+        const emailSubject =
+          "Website Inquiry - " + subject;
 
-    <p>
-      Investing and trading involve risk, including the possible
-      loss of your entire investment. Futures, options, margin,
-      and cryptocurrency trading can involve substantial risk
-      and may not be suitable for every individual.
-    </p>
+        const emailBody =
+          "Name: " + name + "\n" +
+          "Email: " + email + "\n" +
+          "Topic: " + subject + "\n\n" +
+          "Message:\n" + message;
 
-    <p>
-      No investment returns or trading profits are guaranteed.
-      Past performance does not guarantee future results.
-      Individuals should evaluate their financial circumstances
-      and consult qualified financial, tax, or legal
-      professionals when appropriate.
-    </p>
+        const mailtoLink =
+          "mailto:zekmanllc@gmail.com" +
+          "?subject=" + encodeURIComponent(emailSubject) +
+          "&body=" + encodeURIComponent(emailBody);
 
-    <p>
-      Any personalized investment advice, securities-related
-      services, or other regulated activities will be offered
-      only where legally permitted and subject to applicable
-      registration, licensing, and regulatory requirements.
-    </p>
-
-  </div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="container">
-
-    <h3>ZEKMAN GROUP</h3>
-
-    <p>
-      Financial Education • Investment Consulting • Trading Training
-    </p>
-
-    <p>
-      © 2026 Zekman Group. All rights reserved.
-    </p>
-
-    <p>
-      <a href="#home">Back to Top</a>
-    </p>
-
-  </div>
-</footer>
+        window.location.href = mailtoLink;
+      }
+    );
+  </script>
 
 </body>
 </html>
